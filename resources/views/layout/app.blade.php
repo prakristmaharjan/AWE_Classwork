@@ -11,6 +11,20 @@
             <li><a href="/">Home</a></li>
             <li><a href="/books">All Books</a></li>
             <li><a href="/addbook">Add Book</a></li>
+            @guest
+            <li><a href="#">Login</a></li>
+            <li><a href="#">Register</a></li>
+            @endguest
+            @auth
+            <li>
+                <a href="#"
+                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
+
+                <form id="logout-form" action="{{route ('logout')}}" method="POST" style="display: none;">
+                    @csrf
+                </form>
+            </li>
+            @endauth
         <ul>
     </div>
     <div>

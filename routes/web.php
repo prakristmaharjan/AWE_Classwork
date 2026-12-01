@@ -4,6 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\BookController;
 use App\Models\Book;
+use Illuminate\Http\Request;
+// use Illuminate\Support\Facades\Route;
+
+
 
 Route::view('/', 'welcome');
 
@@ -23,13 +27,26 @@ Route::get('/info', function () {
 Route::get('/test', [TestController::class, 'index']);
 Route::get('/test1', [TestController::class, 'testing']);
 
+
+Route::middleware(['auth'])->group(function(){
+    Route::get("/addbook",[BookController::class, "create"]);
+    Route::post("/addbook",[BookController::class, "store"]);
+    Route::get("/books/{id}/edit",[BookController::class,"edit"]);   
+    Route::put("/books/{id}/edit",[BookController::class,"update"]); 
+    Route::delete('/books/{id}/delete',[BookController::class, "destroy"]);
+
+    Route::post("/logout",function(Request $request){
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect("/");
+    })->name("logout");
+});
+
 // Getting data from the Database and using it in the blade
 Route::get("/books",[BookController::class, "index"]);
-Route::get("/addbook",[BookController::class, "create"]);
-Route::post("/addbook",[BookController::class, "store"]);
+
 // route wildcards
-Route::delete('/books/{id}/delete',[BookController::class, "destroy"]);
+
 
 Route::get("/books/{id}",[BookController::class,"show"]);   
-Route::get("/books/{id}/edit",[BookController::class,"edit"]);   
-Route::put("/books/{id}/edit",[BookController::class,"update"]);   

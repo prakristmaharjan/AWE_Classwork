@@ -29,12 +29,14 @@
                         <td>{{ $book->author }}</td>
                         <td>
                             <div class="actions">
+                                @auth
                                 <form class="inline-form" action="/books/{{$book->id}}/delete" method="POST"
                                     onclick="return confirm('Are you sure?');">
                                     @csrf
                                     @method('DELETE')
                                     <button class="btn btn-delete" type="submit">Delete</button>
                                 </form>
+                                @endauth
                                 <a class="btn btn-edit" href="/books/{{$book->id}}/edit">Edit</a>
                             </div>
                         </td>
