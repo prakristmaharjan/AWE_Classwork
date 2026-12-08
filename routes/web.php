@@ -56,3 +56,4 @@ Route::get("/books/{id}",[BookController::class,"show"]);
 
 
 Route::get("/users",[UserController::class,"index"]);
+Route::put("/users/{id}/setrole",[UserController::class,"setRole"]);

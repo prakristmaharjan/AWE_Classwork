@@ -11,4 +11,8 @@ class UserController extends Controller
         $users=User::all();
         return view("users",["users"=>$users]);
     }
+
+    public function setRole(Request $request){
+        return $request;
+    }
 }

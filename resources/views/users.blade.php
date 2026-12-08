@@ -19,7 +19,18 @@
                 <td>{{ $user->id }}</td>
                 <td>{{ $user->name }}</td>
                 <td>{{ $user->email }}</td>
-                <td>{{ $user->role }}</td>
+                <td>
+                    <form action="/users/{{$user->id}}/setrole" method="POST">
+                        @method('PUT')
+                        <select name="role">
+                            <option disabled>--Select Role--</option>
+                            <option value="1">superadmin</option>
+                            <option value="2">admin</option>
+                            <option value="3">editor</option>
+                        </select>
+                        <button type="submit">SET</button>
+                    </form>
+                </td>
                 <td>
                     <a href="/users/{{ $user->id }}/edit">Edit</a>
                     |
