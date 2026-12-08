@@ -4,9 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page: @yield('pagetitle')</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        #nav {
+            display: flex;
+            gap: 16px;
+            margin: 0;
+            padding: 12px 20px;
+            list-style: none;
+        }
+
+        #nav li {
+            display: inline-block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        #footer {
+            margin-top: 20px;
+            padding: 12px 20px;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div>
+    <div class="container">
         <ul id="nav">
             <li><a href="/">Home</a></li>
             <li><a href="/books">All Books</a></li>
@@ -25,12 +66,12 @@
                 </form>
             </li>
             @endauth
-        <ul>
+        </ul>
     </div>
-    <div>
+    <main class="container">
         @section('content')
         @show
-    </div>
+    </main>
     <div id="footer">
         <p>&copy; 2026 | Test Project</p>
     </div>

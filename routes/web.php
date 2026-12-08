@@ -3,7 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\UserController;
 use App\Models\Book;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 // use Illuminate\Support\Facades\Route;
@@ -51,3 +53,6 @@ Route::get("/books",[BookController::class, "index"]);
 
 
 Route::get("/books/{id}",[BookController::class,"show"]);   
+
+
+Route::get("/users",[UserController::class,"index"]);
