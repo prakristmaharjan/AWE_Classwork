@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class BookController extends Controller
 {
@@ -21,6 +22,9 @@ class BookController extends Controller
      */
     public function create()
     {
+        if (! Gate::allows ('create-book')){
+            abort(403);
+        }
         return view("addbook");
     }
 
@@ -29,6 +33,9 @@ class BookController extends Controller
      */
     public function store(Request $request)
     {
+        if (! Gate::allows ('create-book')){
+            abort(403);
+        }
         // form valdiation - client, server, database
         $incomingFields=$request->validate([
             'title'=>'required|max:225',
