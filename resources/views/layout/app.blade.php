@@ -44,6 +44,10 @@
             padding: 12px 20px;
             text-align: center;
         }
+        .super td{font-weight: bold; background-color: cyan;}
+        .admin td{background-color: yellow;}
+        .editor td{background-color: pink;}
+        .user td{background-color: lime;}
     </style>
 </head>
 <body>
@@ -52,6 +56,7 @@
             <li><a href="/">Home</a></li>
             <li><a href="/books">All Books</a></li>
             <li><a href="/addbook">Add Book</a></li>
+            <li><a href="/users">Manage Users</a></li>
             @guest
             <li><a href="#">Login</a></li>
             <li><a href="#">Register</a></li>

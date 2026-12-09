@@ -25,5 +25,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('create-book' ,function(User $user){
             return $user->id === 1;
         });
+
+        Gate::define('set-role',function(User $user){
+            return $user->role === "superadmin" || $user->role === "admin";
+        });
     }
 }

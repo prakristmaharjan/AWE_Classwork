@@ -44,6 +44,11 @@ Route::middleware(['auth'])->group(function(){
         $request->session()->regenerateToken();
         return redirect("/");
     })->name("logout");
+
+    // Role management
+    Route::get("/users",[UserController::class,"index"]);
+    Route::put("/users/{id}/setrole",[UserController::class,"setRole"]);
+
 });
 
 // Getting data from the Database and using it in the blade
@@ -55,5 +60,3 @@ Route::get("/books",[BookController::class, "index"]);
 Route::get("/books/{id}",[BookController::class,"show"]);   
 
 
-Route::get("/users",[UserController::class,"index"]);
-Route::put("/users/{id}/setrole",[UserController::class,"setRole"]);
